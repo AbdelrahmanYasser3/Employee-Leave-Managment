@@ -1,0 +1,164 @@
+<div class="container-fluid p-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3">Employee Management</h1>
+        <button class="btn btn-primary" (click)="openModel()">
+          <i class="fas fa-plus me-2"></i>Add Employee
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employee List -->
+  <div class="card shadow">
+    <div class="card-header">
+      <h6 class="m-0 font-weight-bold text-primary">Employee List</h6>
+    </div>
+
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Contact</th>
+              <th>Department</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @if (employeeList.length === 0) {
+            <tr>
+              <td colspan="8" class="text-center">No employees found</td>
+            </tr>
+            } @else {
+            @for (item of employeeList; track $index) {
+            <tr>
+              <td>{{$index+1}}</td>
+              <td>{{item.employeeName}}</td>
+              <td>{{item.emailId}}</td>
+              <td>{{item.contactNo}}</td>
+              <td>{{item.deptName}}</td>
+              <td>
+
+
+                <button class="btn btn-sm btn-warning me-1" (click)="onEdit(item)">
+                  <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="onDelete(item.employeeId)">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+            }
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" #newModal tabindex="-1" aria-labelledby="addEmployeeModelLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="addEmployeeModelLabel">Add New Employee</h5>
+        <button type="button" class="btn-close" (click)="closeModel()" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+          <div class="row">
+            <!-- Name -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="empName" class="form-label">Employee Name</label>
+                <input type="text" name="empName" [(ngModel)]="employeeObj.employeeName" (input)="onEmpNameChange()" class="form-control" id="empName" placeholder="Enter employee name" required>
+              </div>
+            </div>
+
+            <!-- Username -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="userName" class="form-label">Username</label>
+                <input type="text" name="userName" [(ngModel)]="employeeObj.employeeName" class="form-control" id="userName" placeholder="Username will be auto-generated" >
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="empEmailId" class="form-label">Email</label>
+                <input type="email" name="empEmailId" [(ngModel)]="employeeObj.emailId" class="form-control" id="empEmailId" placeholder="Enter email address" required>
+              </div>
+            </div>
+
+            <!-- Contact Number -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="empContactNo" class="form-label">Contact Number</label>
+                <input name="empContactNo" type="tel" [(ngModel)]="employeeObj.ContactNo" class="form-control" id="empContactNo" placeholder="Enter contact number" required>
+              </div>
+            </div>
+            <!-- Department -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="deptName" class="form-label">Department</label>
+                <select name="deptId" [(ngModel)]="employeeObj.deptId" class="form-select" id="deptName" required>
+                  <option value="" disabled selected>Select department</option>
+                  @for (item of deptList$ |async; track $index) {
+                  <option [value]="item.deptId">{{item.deptName}}</option>
+                  }
+                </select>
+              </div>
+            </div>
+            <!-- Password -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" name="password" [(ngModel)]="employeeObj.password" class="form-control" id="password" required>
+              </div>
+            </div>
+            <!-- Gender -->
+            <div class="col-md-3">
+            
+              <div class="mb-3">
+                <label for="gender" class="form-label">Gender</label>
+                <select name="gender" [(ngModel)]="employeeObj.gender" class="form-select" id="gender" required>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <!-- Role -->
+             <div class="col-md-6">
+              <div class="mb-3">
+                <label for="role" class="form-label">Role</label>
+                <select [(ngModel)]="employeeObj.role" name="role" class="form-select" id="role" required>
+                  <option value="" disabled selected>Select Role</option>
+                  @for (item of roleList$ |async; track $index) {
+                  <option [value]="item">{{item}}</option>
+                  }
+                </select>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModel()">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="onSaveEmployee()">Add Employee</button>
+      </div>
+    </div>
+  </div>
+</div>

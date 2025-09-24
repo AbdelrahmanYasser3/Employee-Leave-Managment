@@ -1,1 +1,61 @@
 /* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+   #sidebar {
+      min-width: 250px;
+      max-width: 250px;
+      background: linear-gradient(180deg, #5b5ef7, #7b7efc);
+      color: #fff;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding-top: 20px;
+    }
+    #sidebar .sidebar-header {
+      font-size: 1.3rem;
+      font-weight: bold;
+      padding: 10px 20px;
+    }
+    #sidebar ul.components {
+      padding: 0;
+    }
+    #sidebar ul li {
+      padding: 12px 20px;
+      list-style: none;
+    }
+    #sidebar ul li a {
+      color: #fff;
+      text-decoration: none;
+      display: block;
+    }
+    #sidebar ul li.active, 
+    #sidebar ul li a:hover {
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+    }
+    #sidebar .sidebar-footer {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+    }
+    /* Content */
+    #content {
+      margin-left: 250px;
+      padding: 20px;
+    }
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 0.8rem;
+    }
+    .status-pending { background: #f0ad4e; }
+    .status-approved { background: #5cb85c; }
+    .status-rejected { background: #d9534f; }

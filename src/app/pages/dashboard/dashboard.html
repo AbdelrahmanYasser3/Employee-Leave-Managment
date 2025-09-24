@@ -1,0 +1,80 @@
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+                <div class="card p-3">
+            <span class="text-primary fw-bold">TOTAL EMPLOYEES</span>
+            <h4>{{employeeCount}}</h4>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card p-3">
+            <span class="text-success fw-bold">ACTIVE LEAVES</span>
+            <h4>23</h4>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card p-3">
+            <span class="text-info fw-bold">PENDING APPROVALS</span>
+            <h4>8</h4>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card p-3">
+            <span class="text-warning fw-bold">THIS MONTH</span>
+            <h4>45</h4>
+        </div>
+    </div>
+</div>
+<h5>Recent Leave Applications</h5>
+<table class="table table-bordered bg-white shadow-sm">
+    <thead>
+        <tr>
+            <th>EMPLOYEE</th>
+            <th>LEAVE TYPE</th>
+            <th>DURATION</th>
+            <th>STATUS</th>
+            <th>ACTION</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>John Doe</td>
+            <td>Sick Leave</td>
+            <td>2 days</td>
+            <td><span class="status-badge status-pending">Pending</span></td>
+            <td>
+                <button class="btn btn-success btn-sm">Approve</button>
+                <button class="btn btn-danger btn-sm">Reject</button>
+            </td>
+        </tr>
+        <tr>
+            <td>Jane Smith</td>
+            <td>Annual Leave</td>
+            <td>5 days</td>
+            <td><span class="status-badge status-approved">Approved</span></td>
+            <td>
+                <button class="btn btn-info btn-sm">View</button>
+            </td>
+        </tr>
+        <tr>
+            <td>Mike Johnson</td>
+            <td>Personal Leave</td>
+            <td>1 day</td>
+            <td><span class="status-badge status-pending">Pending</span></td>
+            <td>
+                <button class="btn btn-success btn-sm">Approve</button>
+                <button class="btn btn-danger btn-sm">Reject</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Quick Actions -->
+<div class="card p-3 mt-4">
+    <h6>Quick Actions</h6>
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-primary">Add New Employee</button>
+        <button class="btn btn-success">New Leave Request</button>
+        <button class="btn btn-info">Export Reports</button>
+        <button class="btn btn-warning">System Settings</button>
+    </div>
+</div>
